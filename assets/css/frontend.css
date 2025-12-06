@@ -1,0 +1,293 @@
+#cfpro-form {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  background: #f9f9f9;
+}
+
+#cfpro-form label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+#cfpro-form input,
+#cfpro-form textarea,
+#cfpro-form select {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 10px;
+  border: 1px solid #ddd;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+
+#cfpro-form button {
+  background: #007cba;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+#cfpro-form button:hover {
+  background: #005a87;
+}
+
+#cfpro-form-result {
+  margin-top: 10px;
+}
+
+//***** minimal style *****//
+
+#cfpro-form.minimal {
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  border: none;
+  background: #ffffff;
+  font-family: "Helvetica", sans-serif;
+}
+
+#cfpro-form.minimal label {
+  display: block;
+  margin-bottom: 5px;
+  font-weight: normal;
+  color: #666;
+  font-size: 14px;
+}
+
+#cfpro-form.minimal input,
+#cfpro-form.minimal textarea,
+#cfpro-form.minimal select {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #eee;
+  border-radius: 0;
+  background: #fafafa;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+#cfpro-form.minimal input:focus,
+#cfpro-form.minimal textarea:focus,
+#cfpro-form.minimal select:focus {
+  outline: none;
+  border-color: #ccc;
+  background: #ffffff;
+}
+
+#cfpro-form.minimal button {
+  background: #000;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#cfpro-form.minimal button:hover {
+  background: #333;
+}
+
+#cfpro-form-result.minimal {
+  margin-top: 10px;
+  color: #666;
+}
+
+/* ============= modern ==============*/
+
+#cfpro-form.modern {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 25px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #2c3e50;
+  color: #ecf0f1;
+  font-family: "Roboto", sans-serif;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+#cfpro-form.modern label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: 500;
+  color: #ecf0f1;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#cfpro-form.modern input,
+#cfpro-form.modern textarea,
+#cfpro-form.modern select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+  border-bottom: 2px solid #3498db;
+  background: transparent;
+  color: #ecf0f1;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+#cfpro-form.modern input:focus,
+#cfpro-form.modern textarea:focus,
+#cfpro-form.modern select:focus {
+  outline: none;
+  border-bottom-color: #e74c3c;
+}
+
+#cfpro-form.modern button {
+  background: #e74c3c;
+  color: white;
+  padding: 12px 24px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: background 0.3s;
+}
+
+#cfpro-form.modern button:hover {
+  background: #c0392b;
+}
+
+#cfpro-form-result.modern {
+  margin-top: 15px;
+  color: #ecf0f1;
+}
+
+/* ============= amazing ==============*/
+#cfpro-form.amazing {
+  max-width: 450px;
+  margin: 0 auto;
+  padding: 25px;
+  border: 3px solid #00cec9;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #a8e6cf, #dcedc8, #ffd3a5);
+  font-family: "Arial", sans-serif;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.02);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+#cfpro-form.amazing label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #2d3436;
+  font-size: 18px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+#cfpro-form.amazing input,
+#cfpro-form.amazing textarea,
+#cfpro-form.amazing select {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 20px;
+  border: 2px solid #00cec9;
+  border-radius: 10px;
+  box-sizing: border-box;
+  font-size: 16px;
+  background: rgba(255, 255, 255, 0.8);
+}
+
+#cfpro-form.amazing button {
+  background: linear-gradient(45deg, #00cec9, #55a3ff);
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+#cfpro-form.amazing button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4);
+}
+
+#cfpro-form-result.amazing {
+  margin-top: 20px;
+  color: #2d3436;
+  font-weight: bold;
+}
+
+/* ============= elegant ==============*/
+#cfpro-form.elegant {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 2px solid #e0e0e0;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f5f5f5, #ffffff);
+  font-family: "Georgia", serif;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+#cfpro-form.elegant label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: bold;
+  color: #333;
+  font-size: 16px;
+}
+
+#cfpro-form.elegant input,
+#cfpro-form.elegant textarea,
+#cfpro-form.elegant select {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-sizing: border-box;
+  font-size: 14px;
+}
+
+#cfpro-form.elegant button {
+  background: linear-gradient(135deg, #4a90e2, #357abd);
+  color: white;
+  padding: 12px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s;
+}
+
+#cfpro-form.elegant button:hover {
+  background: linear-gradient(135deg, #357abd, #2a5f8f);
+}
+
+#cfpro-form-result.elegant {
+  margin-top: 15px;
+  font-style: italic;
+}

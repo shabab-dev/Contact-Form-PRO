@@ -1,0 +1,53 @@
+#repeater-container {
+  display: flex;
+  flex-direction: column;
+}
+
+.repeater-row {
+  margin-bottom: 10px;
+  display: grid;
+  row-gap: 10px;
+  width: 35%;
+  border: 1px solid #3333331a;
+  padding: 10px;
+  border-radius: 5px;
+  background-color: #f0f6fc;
+}
+
+.field-type-options {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.field-type-options h4 {
+}
+
+.field-type-options label {
+  padding: 0px 5px;
+}
+
+.field-type-label {
+  display: flex;
+  flex-direction: row;
+  align-items: baseline;
+  gap: 10px;
+}
+.field-type-label input {
+  width: 84%;
+}
+button.remove-row {
+  background-color: #ffbec4;
+  padding: 5px;
+  border: 1px solid #3333333b;
+  border-radius: 5px;
+}
+
+button#add-row {
+  background-color: #d0f5d6;
+  padding: 5px;
+  border: 1px solid #3333333b;
+  border-radius: 5px;
+  width: 36.5%;
+}

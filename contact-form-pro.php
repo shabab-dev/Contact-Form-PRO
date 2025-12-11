@@ -33,11 +33,13 @@ class CfproInit{
     public function includes(){
         require_once( CFPRO_PLUGIN_PATH .'includes/class-contact-form.php');
         require_once( CFPRO_PLUGIN_PATH .'includes/class-cpt.php');
+        require_once( CFPRO_PLUGIN_PATH .'includes/class-restapi.php');
     }
 
     public function init(){
         new ContactForm();
         new Cpt();
+        new RestAppi();
     }
 
     public function load_admin_scripts($hook_suffix){

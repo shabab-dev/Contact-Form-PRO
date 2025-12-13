@@ -1,0 +1,56 @@
+.copy-text {
+  position: relative;
+  /* border: 1px solid #ddd; */
+  border-radius: 10px;
+  display: flex;
+  width: 28.5%;
+}
+.copy-text input.text {
+  font-size: 13px;
+  color: #555;
+  border: none;
+  outline: none;
+}
+.copy-text button {
+  background: #2271b1;
+  color: #fff;
+  border: none;
+  outline: none;
+  border-radius: 0px 3px 3px 0px;
+  cursor: pointer;
+}
+.copy-text .dashicons,
+.copy-text .dashicons-before:before {
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.copy-text button:active {
+  background: #809ce2;
+}
+.copy-text button:before {
+  content: "Copied";
+  position: absolute;
+  top: 1px;
+  right: -68px;
+  background: #2271b1;
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 13px;
+  display: none;
+}
+.copy-text button:after {
+  content: "";
+  position: absolute;
+  top: 11px;
+  right: -12px;
+  width: 7px;
+  height: 7px;
+  background: #2271b1;
+  transform: rotate(45deg);
+  display: none;
+}
+.copy-text.active button:before,
+.copy-text.active button:after {
+  display: block;
+}

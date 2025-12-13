@@ -49,9 +49,15 @@ class CfproInit{
         $screen = get_current_screen();
         $cpt_name = 'cfp_form';
         if ( 'edit.php' === $hook_suffix && $cpt_name === $screen->post_type ) {
-            wp_enqueue_style('CFPRO-admin-style',CFPRO_PLUGIN_URL.'assets/css/admin-style.css',[], time(), 'all' );
+            wp_enqueue_style('CFPRO-admin-style',CFPRO_PLUGIN_URL.'assets/css/admin-cpt-styles.css',[], time(), 'all' );
             wp_enqueue_script('CFPRO-admin',CFPRO_PLUGIN_URL.'assets/js/admin.js',[],time(),true);
         }
+        if ( 'toplevel_page_cfpro-page' === $hook_suffix ) {
+            wp_enqueue_style('CFPRO-admin-dashboard',CFPRO_PLUGIN_URL.'assets/css/admin-dashboard.css',[], time(), 'all' );
+            wp_enqueue_script('CFPRO-chart',CFPRO_PLUGIN_URL.'assets/js/chart.js',[],time(),true);
+            wp_enqueue_script('CFPRO-admin-dashboard',CFPRO_PLUGIN_URL.'assets/js/cfpro-dashboard.js',['CFPRO-chart'],time(),true);
+        }
+
 
     }
 
@@ -98,8 +104,81 @@ class CfproInit{
     }
 
     function cfp_main_page() {
+        $response = wp_remote_get(home_url('/wp-json/cfp-data/v1/cfp'),[
+            'timeout' => 15,
+        ]);
+
+        if(is_wp_error($response)){
+            return [];
+        }
+        $body = wp_remote_retrieve_body($response);
+        $data = json_decode($body,true);
         ?>
-            <h3><?php echo esc_html__('Hello! from Contact Form PRO.','cfpro');?></h3>
+            <div class="form_box">
+                <div class="form_box_header">
+                    <h4><?php echo esc_html__('Hello! from Contact Form PRO.','cfpro'); ?> </h4>
+                    <div id="ele-toast-notice"></div>
+                </div>
+                <div class="form_box_content">
+                    <div class="form-wrapper">
+                        <div class="form-widgets-grid" style="display:grid;grid-template-columns:repeat(2,1fr);gap:20px;">
+                            <div class="grid-one" style="border:1px solid #dfdfdf; padding: 20px; width: 780px; min-height: 600px;">
+                                <div class="dashboard-container">
+                                    <div class="header-card glass-card">
+                                        <h2>At a Glance</h2>
+                                        <i class="dashicons dashicons-forms" aria-hidden="true"></i>
+                                        <div class="button-groups">
+                                            <a class="glass-button" href="<?php echo esc_url(admin_url('/edit.php?post_type=cfp_form')) ?>">All Forms</a>
+                                            <a class="glass-button" href="<?php echo esc_url(admin_url('/post-new.php?post_type=cfp_form')) ?>">Create Form</a>
+                                            <a class="glass-button" href="<?php echo esc_url(admin_url('/edit.php?post_type=cfp_submission')) ?>">Submissions</a>
+                                        </div>
+                                    </div>
+
+                                    <div class="data-cards-grid">
+                                        <div class="data-card glass-card">
+                                            <h3>Submissions</h3>
+                                            <div class="data-content">
+                                                <i class="dashicons dashicons-book" aria-hidden="true"></i>
+                                                <span class="data-number"><?php echo esc_html($data['total_submissions'] ?? 0 ); ?></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="data-card glass-card">
+                                            <h3>Forms</h3>
+                                            <div class="data-content">
+                                                <i class="dashicons dashicons-admin-page" aria-hidden="true"></i>
+                                                <span class="data-number"><?php echo esc_html($data['total_forms'] ?? 0 ); ?></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="data-card glass-card">
+                                            <h3>Unique Leads</h3>
+                                            <div class="data-content">
+                                                <i class="dashicons dashicons-businessman" aria-hidden="true"></i>
+                                                <span class="data-number"><?php echo esc_html($data['unique_leads'] ?? 0 ); ?></span>
+                                            </div>
+                                        </div>
+
+                                        <div class="data-card glass-card">
+                                            <h3>Todays</h3>
+                                            <div class="data-content">
+                                                <i class="dashicons dashicons-calendar-alt" aria-hidden="true"></i>
+                                                <span class="data-number"><?php echo esc_html($data['today_entries'] ?? 0 ); ?></span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="grid-two" style="border:1px solid #dfdfdf; padding: 20px; width: 780px;">
+                                <div class="cfp-chart-wrapper">
+                                    <canvas id="chart-wrapper"></canvas>
+                                    <div class="cfp-chart-overlay">Minimum Submission required for Chart View…</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
         <?php
     }
 
